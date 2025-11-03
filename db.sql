@@ -1,0 +1,40 @@
+-- FarmAssist Database SQL (fixed)
+CREATE DATABASE IF NOT EXISTS farmassist;
+USE farmassist;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(100) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  role ENUM('user','admin') DEFAULT 'user'
+);
+
+CREATE TABLE IF NOT EXISTS crops (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  crop_name VARCHAR(100) NOT NULL,
+  plant_date DATE NOT NULL,
+  harvest_date DATE NULL,
+  area DECIMAL(10,2) DEFAULT 0,
+  quantity DECIMAL(10,2) DEFAULT 0,
+  status VARCHAR(20) DEFAULT 'Planted',
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS expenses (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  crop_id INT NOT NULL,
+  expense_type VARCHAR(100) NOT NULL,
+  amount DECIMAL(10,2) NOT NULL,
+  date DATE NOT NULL,
+  FOREIGN KEY (crop_id) REFERENCES crops(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS income (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  crop_id INT NOT NULL,
+  amount DECIMAL(10,2) NOT NULL,
+  date DATE NOT NULL,
+  FOREIGN KEY (crop_id) REFERENCES crops(id) ON DELETE CASCADE
+);

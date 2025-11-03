@@ -1,0 +1,1 @@
+<?php /* legacy include handled by new header */ ?>
